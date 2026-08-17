@@ -30,6 +30,10 @@ class BaseTrainer(BaseRunner):
 		len_data = len(self.data_loader)
 		for i, data in enumerate(tqdm(self.data_loader)):
 			output = self.train_iteration(data)
+			if isinstance(output, dict):
+				output.setdefault('traj_stateclass_logist', None)
+				if isinstance(data, dict):
+					data.setdefault('traj_stateclass', None)
 			total_loss = self.compute_loss(output, data)
 			self.optimizer.zero_grad()
 			total_loss.backward()
